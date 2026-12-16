@@ -66,14 +66,18 @@ public class Calendario {
     }
 
     public void incrementarAño(int cantidad) {
-        año += cantidad;
+        int añoReal = año;
 
-        if (año == 0) {
-            if (cantidad > 0) {
-                año = 1;
-            } else if (cantidad < 0) {
-                año = -1;
-            }
+        if (añoReal < 0) {
+            añoReal++;
+        }
+
+        añoReal += cantidad;
+
+        if (añoReal <= 0) {
+            año = añoReal - 1;
+        } else {
+            año = añoReal;
         }
     }
 
