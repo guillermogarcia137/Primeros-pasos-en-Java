@@ -12,42 +12,44 @@ public class Clases {
     //--------------------------------------
     //ejercicio MarcaPaginas
     //--------------------------------------
-    static void lecturas(){ //Para usar la pagina MarcaPagina
+    static void lecturas() {
         Scanner sc = new Scanner(System.in);
-        System.out.println("Cual es el titulo del libro ?");
+
+        System.out.println("Cual es el titulo del libro?");
         MarcaPagina libro1 = new MarcaPagina();
-        libro1.titulo= sc.nextLine();
-        System.out.println("Cuantas paginas tiene ?");
-        libro1.totalPaginas= sc.nextInt();
+        libro1.titulo = sc.nextLine();
 
-        while (true){
-            System.out.println("Que quieres hacer ? ");
+        System.out.println("Cuantas paginas tiene?");
+        libro1.totalPaginas = sc.nextInt();
+        sc.nextLine();
+
+        while (true) {
+            System.out.println("Que quieres hacer?");
             menuLecturas();
-            String opcion = sc.next().toLowerCase();
+            String opcion = sc.nextLine().toLowerCase();
 
-            switch (opcion){
-                case "leer"->{
-
-                    System.out.println("Ahora vas por la pagina");
+            switch (opcion) {
+                case "leer" -> {
+                    libro1.incrementarPagina();
+                    System.out.println("Ahora vas por la pagina " + libro1.mostrarPagina());
                 }
-                case "mostrar pagina", "mostrar" ->{
-                    System.out.println("Pagina actual: ");
+                case "mostrar pagina", "mostrar" -> {
+                    System.out.println("Pagina actual: " + libro1.mostrarPagina());
                 }
-                case "volver a empezar", "volver" ->{
-
+                case "volver a empezar", "volver" -> {
+                    libro1.reiniciar();
                     System.out.println("Volvemos a empezar");
                 }
-                case "salir" ->{
+                case "salir" -> {
                     return;
                 }
-                default ->{
+                default -> {
                     System.out.println("ERROR, selecciona una opcion");
                 }
             }
         }
-        
-        
     }
+
     //enumerados
     enum DiasDeLaSemana {LUNES, MARTES, MIERCOLES, JUEVES, VIERNES, SABADO, DOMINGO}
     
